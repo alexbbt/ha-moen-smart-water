@@ -45,8 +45,9 @@ dispense_volume:
       selector:
         number:
           min: 50
-          max: 2000
+          max: 56781
           unit_of_measurement: ml
+          mode: box
     temperature:
       name: Temperature
       description: Water temperature (optional - can be "coldest", "equal" (50/50 mix), "hottest", or numeric °C). Temperature may not prewarm with dispense command.
