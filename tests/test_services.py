@@ -149,10 +149,16 @@ class TestServiceSchemas:
         except vol.Invalid:
             pass
 
-        # Test volume_ml max
+        # Test volume_ml max (15 US gallons)
+        result = DISPENSE_VOLUME_SERVICE_SCHEMA(
+            {"device_id": "test", "volume_ml": 56781, "temperature": "coldest"}
+        )
+        assert result["volume_ml"] == 56781
+        assert result["temperature"] == "coldest"
+
         try:
-            DISPENSE_VOLUME_SERVICE_SCHEMA({"device_id": "test", "volume_ml": 3000})
-            raise AssertionError("Should have raised error for volume_ml > 2000")
+            DISPENSE_VOLUME_SERVICE_SCHEMA({"device_id": "test", "volume_ml": 56782})
+            raise AssertionError("Should have raised error for volume_ml > 56781")
         except vol.Invalid:
             pass
 
